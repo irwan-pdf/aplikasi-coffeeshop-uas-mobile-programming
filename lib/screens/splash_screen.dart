@@ -15,12 +15,14 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    // Efek Fade In
     Timer(const Duration(milliseconds: 500), () {
       setState(() {
         _opacity = 1.0;
       });
     });
 
+    // Pindah ke Login Screen setelah 4 detik
     Timer(const Duration(seconds: 4), () {
       Navigator.pushReplacement(
         context,
@@ -32,40 +34,39 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white, // Background Putih Bersih
+      backgroundColor: Colors.white,
       body: Stack(
         children: [
-          // 1. GAMBAR BACKGROUND (Yang Terang/Bright)
+          // 1. GAMBAR BACKGROUND
           SizedBox(
             height: double.infinity,
             width: double.infinity,
             child: Image.network(
-              // Gambar Kopi Bright & Clean (Latte Art on Light Table)
               "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1000&auto=format&fit=crop",
               fit: BoxFit.cover,
               loadingBuilder: (context, child, loadingProgress) {
                 if (loadingProgress == null) return child;
                 return Container(color: Colors.white);
               },
+              errorBuilder: (context, error, stackTrace) {
+                // Fallback kalau internet mati/gambar gagal load
+                return Container(color: Colors.grey[200]);
+              },
             ),
           ),
 
-          // 2. WHITE OVERLAY (Biar teks makin kebaca & kesan bersih)
+          // 2. WHITE OVERLAY (Gradasi Putih)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.white.withOpacity(0.3), // Atas agak transparan
-                  Colors.white.withOpacity(0.9), // Bawah putih pekat
-                  Colors.white, // Paling bawah putih total
+                  Colors.white.withOpacity(0.3),
+                  Colors.white.withOpacity(0.9),
+                  Colors.white,
                 ],
-                stops: const [
-                  0.0,
-                  0.6,
-                  1.0
-                ], // Gradasi mulai putih di tengah ke bawah
+                stops: const [0.0, 0.6, 1.0],
               ),
             ),
           ),
@@ -79,14 +80,14 @@ class _SplashScreenState extends State<SplashScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 100), // Dorong agak ke bawah
+                  const SizedBox(height: 100),
 
-                  // LOGO (Warna Coklat di atas Putih)
+                  // --- BAGIAN LOGO CUSTOM ---
                   Container(
-                    padding: const EdgeInsets.all(25),
+                    padding: const EdgeInsets.all(20), // Padding lingkaran
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white, // Lingkaran Putih
+                      color: Colors.white,
                       boxShadow: [
                         BoxShadow(
                           color: const Color(0xFFC67C4E).withOpacity(0.2),
@@ -95,22 +96,25 @@ class _SplashScreenState extends State<SplashScreen> {
                         )
                       ],
                     ),
-                    child: const Icon(
-                      Icons.coffee_rounded,
-                      size: 80,
-                      color: Color(0xFFC67C4E), // Ikon Coklat
+                    // Di sini kita panggil gambar aset kamu
+                    child: Image.asset(
+                      'assets/icon_app.png',
+                      width: 100, // Ukuran gambar disesuaikan
+                      height: 100,
+                      fit: BoxFit.contain, // Agar gambar tidak terpotong
                     ),
                   ),
+                  // ---------------------------
 
                   const SizedBox(height: 30),
 
-                  // JUDUL APP (Warna Gelap)
+                  // JUDUL APP
                   const Text(
                     "Vibe Coffee",
                     style: TextStyle(
                       fontSize: 36,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF2F2D2C), // Hitam Kopi
+                      color: Color(0xFF2F2D2C),
                       letterSpacing: 1.0,
                     ),
                   ),
@@ -122,7 +126,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     "Start your day with a smile.",
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.grey[600], // Abu-abu
+                      color: Colors.grey[600],
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -131,7 +135,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
           ),
 
-          // 4. FOOTER
+          // 4. FOOTER (Created by Irwan)
           Positioned(
             bottom: 40,
             left: 0,
@@ -145,12 +149,11 @@ class _SplashScreenState extends State<SplashScreen> {
                     "Created by Irwan",
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colors.grey, // Abu-abu gelap
+                      color: Colors.grey,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  // Indikator Garis
                   Container(
                     width: 40,
                     height: 4,

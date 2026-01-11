@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:geolocator/geolocator.dart'; // 1. WAJIB IMPORT INI
 import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -14,6 +15,26 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   bool _isLoading = false;
   bool _isObscure = true;
+
+  // 2. TAMBAHAN: INIT STATE (Dijalankan pertama kali saat halaman dibuka)
+  @override
+  void initState() {
+    super.initState();
+    _cekIzinLokasi(); // Panggil fungsi izin di sini
+  }
+
+  // 3. TAMBAHAN: FUNGSI MEMANCING POP-UP IZIN
+  Future<void> _cekIzinLokasi() async {
+    // Cek status izin sekarang
+    LocationPermission permission = await Geolocator.checkPermission();
+
+    // Kalau belum dikasih izin (denied), minta izin (request)
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+
+    // Kalau user nolak permanen, kita bisa cuekin dulu atau kasih notif (opsional)
+  }
 
   void _login() async {
     setState(() => _isLoading = true);
